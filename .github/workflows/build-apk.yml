@@ -36,9 +36,6 @@ jobs:
           for f in index.html style.css state.js audio.js net.js game.js manifest.json sw.js; do
             if [ -f "../$f" ]; then
               cp "../$f" www/
-              echo "copied: $f"
-            else
-              echo "missing: $f"
             fi
           done
           if [ ! -f www/index.html ]; then
