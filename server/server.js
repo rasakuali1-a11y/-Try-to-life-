@@ -1,31 +1,15 @@
-import { WebSocketServer } from 'ws';
+const WebSocket = require("ws");
+const port = Number(process.env.PORT || 7777);
+const wss = new WebSocket.Server({ port });
 
-const PORT = process.env.PORT || 7777;
-const wss = new WebSocketServer({ port: PORT });
-
-wss.on('connection', (ws) => {
-  ws.room = 'default';
-
-  ws.on('message', (raw) => {
-    let data;
-    try {
-      data = JSON.parse(raw.toString());
-    } catch {
-      return;
-    }
-
-    if (data.type === 'join' && data.room) {
-      ws.room = String(data.room).trim().toLowerCase();
-      return;
-    }
-
-    const targetRoom = String(data.room || ws.room || 'default').trim().toLowerCase();
-    for (const client of wss.clients) {
-      if (client !== ws && client.readyState === 1 && client.room === targetRoom) {
-        client.send(JSON.stringify({ ...data, room: targetRoom }));
+wss.on("connection", (ws) => {
+  ws.on("message", (raw) => {
+    wss.clients.forEach((client) => {
+      if (client !== ws && client.readyState === WebSocket.OPEN) {
+        client.send(raw.toString());
       }
-    }
+    });
   });
 });
 
-console.log(`TRYTOLIFE relay running on ws://0.0.0.0:${PORT}`);
+console.log(`TRYTOLIFE WS server running on :${port}`);
