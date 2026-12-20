@@ -16,6 +16,11 @@
       </div>
       <div id="stats" class="pill">Loading...</div>
       <div class="hud-actions">
+        <select id="jobSelect" title="Job">
+          <option value="Courier">Courier</option>
+          <option value="Miner">Miner</option>
+          <option value="Builder">Builder</option>
+        </select>
         <button id="btnMute" type="button">🔊</button>
         <button id="btnLang" type="button">EN</button>
         <button id="btnReset" type="button" class="btn-danger">إعادة</button>
@@ -25,6 +30,19 @@
     <main id="stageWrap">
       <div id="threeMount"></div>
       <div id="toast"></div>
+
+      <section id="mpPanel" class="panel" hidden>
+        <div class="panel-title">Multiplayer (IP / Port / Room)</div>
+        <div class="panel-row">
+          <input id="mpIp" type="text" placeholder="Server IP (e.g. 192.168.1.10)" />
+          <input id="mpPort" type="text" placeholder="Port" value="7777" />
+          <input id="mpRoom" type="text" placeholder="Room" value="RASAKU-1" />
+        </div>
+        <div class="panel-row">
+          <button id="mpConnectBtn" type="button" class="btn-primary">Connect</button>
+          <button id="mpCloseBtn" type="button">Close</button>
+        </div>
+      </section>
     </main>
 
     <footer id="controls">
@@ -41,6 +59,7 @@
         <button id="btnWork" type="button">عمل</button>
         <button id="btnCraft" type="button">صناعة</button>
         <button id="btnDrink" type="button">ماء/هواء</button>
+        <button id="btnSell" type="button" class="btn-ok">بيع موارد</button>
         <button id="btnHire" type="button">توظيف NPC</button>
         <button id="btnMp" type="button">أونلاين</button>
       </div>
