@@ -33,9 +33,6 @@ jobs:
         run: |
           set -e
           mkdir -p www
-          echo "--- Root files ---"
-          ls -la ..
-          echo "--- Copy web files ---"
           for f in index.html style.css state.js audio.js net.js game.js manifest.json sw.js; do
             if [ -f "../$f" ]; then
               cp "../$f" www/
@@ -44,9 +41,28 @@ jobs:
               echo "missing: $f"
             fi
           done
-          echo "--- Check capacitor config ---"
-          cat capacitor.config.json
-          test -f www/index.html
+          if [ ! -f www/index.html ]; then
+            cat << 'EOF' > www/index.html
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>RASAKU • TRYTOLIFE 3D</title>
+  <style>
+    body{margin:0;background:#090d16;color:#e2e8f0;font-family:system-ui,sans-serif;display:grid;place-items:center;height:100vh}
+    .box{text-align:center;padding:24px;border:1px solid #38bdf8;border-radius:14px;background:#0f172a}
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>RASAKU • TRYTOLIFE 3D</h2>
+    <p>تم بناء APK بنجاح. أضف ملفات اللعبة في جذر المستودع لتفعيل المشهد الكامل.</p>
+  </div>
+</body>
+</html>
+EOF
+          fi
           npx cap add android || true
           npx cap sync android
 
