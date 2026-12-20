@@ -1,5 +1,12 @@
 {
   "appId": "com.rasaku.trytolife",
   "appName": "TRYTOLIFE",
-  "webDir": "../trytolife"
+  "webDir": "..",
+  "server": {
+    "androidScheme": "https",
+    "cleartext": true
+  },
+  "android": {
+    "allowMixedContent": true
+  }
 }
