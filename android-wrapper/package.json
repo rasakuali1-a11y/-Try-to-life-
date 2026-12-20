@@ -1,0 +1,8 @@
+{
+  "name": "trytolife-apk",
+  "private": true,
+  "dependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/core": "^6.1.2"
+  }
+}
