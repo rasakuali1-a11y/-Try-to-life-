@@ -31,8 +31,21 @@ jobs:
       - name: Prepare webDir & Sync Android
         working-directory: android-wrapper
         run: |
+          set -e
           mkdir -p www
-          cp ../index.html ../style.css ../state.js ../audio.js ../net.js ../game.js ../manifest.json ../sw.js www/ 2>/dev/null || true
+          echo "--- Root files ---"
+          ls -la ..
+          echo "--- Copy web files ---"
+          for f in index.html style.css state.js audio.js net.js game.js manifest.json sw.js; do
+            if [ -f "../$f" ]; then
+              cp "../$f" www/
+              echo "copied: $f"
+            else
+              echo "missing: $f"
+            fi
+          done
+          echo "--- Check capacitor config ---"
+          cat capacitor.config.json
           test -f www/index.html
           npx cap add android || true
           npx cap sync android
