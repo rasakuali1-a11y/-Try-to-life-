@@ -28,9 +28,12 @@ jobs:
         working-directory: android-wrapper
         run: npm ci || npm install
 
-      - name: Add & Sync Android
+      - name: Prepare webDir & Sync Android
         working-directory: android-wrapper
         run: |
+          mkdir -p www
+          cp ../index.html ../style.css ../state.js ../audio.js ../net.js ../game.js ../manifest.json ../sw.js www/ 2>/dev/null || true
+          test -f www/index.html
           npx cap add android || true
           npx cap sync android
 
@@ -43,4 +46,3 @@ jobs:
         with:
           name: trytolife-debug-apk
           path: android-wrapper/android/app/build/outputs/apk/debug/app-debug.apk
-
